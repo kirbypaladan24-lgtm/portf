@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kirby Paladan | Full-Stack Software & AI Systems Engineer Portfolio</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        dark: {
+                            bg: '#030712',        /* Ultra dark slate-black */
+                            panel: '#0B0F19',     /* Deep navy-slate panel */
+                            border: '#1F2937',    /* Sleek slate border */
+                            glow: '#312E81',      /* Deep violet background glow */
+                        },
+                        tech: {
+                            indigo: '#6366F1',    /* Electric Indigo */
+                            violet: '#8B5CF6',    /* Modern Violet */
+                            cyan: '#06B6D4',      /* Hyper Cyan */
+                            mint: '#10B981',      /* Vibrant Mint */
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 8s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float-slow': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #030712;
+            color: #F3F4F6;
+        }
+        .indigo-glow:hover {
+            box-shadow: 0 0 30px rgba(99, 102, 241, 0.15);
+            border-color: rgba(99, 102, 241, 0.4);
+        }
+        .cyan-glow:hover {
+            box-shadow: 0 0 30px rgba(6, 182, 212, 0.15);
+            border-color: rgba(6, 182, 212, 0.4);
+        }
+        .terminal-cursor::after {
+            content: '_';
+            animation: blink 1s step-start infinite;
+        }
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #030712;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1F2937;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6366F1;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-tech-indigo selection:text-white overflow-x-hidden">
+
+    <!-- Glowing Background Blobs -->
+    <div class="absolute top-[10%] left-[-10%] w-[500px] h-[500px] bg-tech-indigo/10 rounded-full blur-[150px] animate-pulse-slow pointer-events-none"></div>
+    <div class="absolute top-[40%] right-[-10%] w-[600px] h-[600px] bg-tech-cyan/10 rounded-full blur-[180px] animate-pulse-slow pointer-events-none"></div>
+    <div class="absolute bottom-[10%] left-[20%] w-[500px] h-[500px] bg-tech-violet/5 rounded-full blur-[150px] animate-pulse-slow pointer-events-none"></div>
+
+    <!-- Navigation -->
+    <header class="fixed top-0 left-0 w-full z-40 bg-dark-bg/75 backdrop-blur-md border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-tech-indigo to-tech-cyan flex items-center justify-center text-white font-mono font-extrabold text-sm group-hover:scale-105 transition-all duration-300 shadow-[0_0_15px_rgba(99,102,241,0.3)]">
+                    >_
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-bold text-sm tracking-wide text-white uppercase font-mono">Kirby Paladan</span>
+                    <span class="text-[10px] text-tech-cyan tracking-widest font-mono">SYSTEM_OPERATIONAL</span>
+                </div>
+            </a>
+            
+            <nav id="navbar-spy" class="hidden md:flex items-center gap-8">
+                <a href="#about" class="nav-spy-link text-xs font-semibold uppercase tracking-wider text-slate-400 hover:text-white transition-colors duration-200">Profile</a>
+                <a href="#console" class="nav-spy-link text-xs font-semibold uppercase tracking-wider text-slate-400 hover:text-white transition-colors duration-200">Console</a>
+                <a href="#projects" class="nav-spy-link text-xs font-semibold uppercase tracking-wider text-slate-400 hover:text-white transition-colors duration-200">Showcase</a>
+                <a href="#skills" class="nav-spy-link text-xs font-semibold uppercase tracking-wider text-slate-400 hover:text-white transition-colors duration-200">Stack</a>
+                <a href="#contact" class="nav-spy-link text-xs font-semibold uppercase tracking-wider text-slate-400 hover:text-white transition-colors duration-200">Contact</a>
+            </nav>
+
+            <div class="flex items-center gap-4">
+                <a href="#contact" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-xs font-bold tracking-wider uppercase border border-white/10 hover:border-tech-indigo/50 rounded-lg bg-dark-panel text-white hover:text-tech-indigo transition-all duration-300 shadow-sm shadow-black/50 active:scale-[0.98]">
+                    Get in Touch
+                </a>
+                <button id="mobile-menu-btn" class="md:hidden text-slate-400 hover:text-white p-2">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden absolute top-20 left-0 w-full bg-dark-bg/95 border-b border-white/5 flex flex-col px-6 py-6 gap-4">
+            <a href="#about" class="text-sm font-semibold uppercase tracking-wider text-slate-400 hover:text-white py-2">Profile</a>
+            <a href="#console" class="text-sm font-semibold uppercase tracking-wider text-slate-400 hover:text-white py-2">Console</a>
+            <a href="#projects" class="text-sm font-semibold uppercase tracking-wider text-slate-400 hover:text-white py-2">Showcase</a>
+            <a href="#skills" class="text-sm font-semibold uppercase tracking-wider text-slate-400 hover:text-white py-2">Stack</a>
+            <a href="#contact" class="text-sm font-semibold uppercase tracking-wider text-slate-400 hover:text-white py-2">Contact</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative pt-36 pb-20 md:pt-48 md:pb-28 px-6">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <!-- Hero Left -->
+            <div class="lg:col-span-6 space-y-6">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-dark-panel border border-white/5 text-xs font-bold text-tech-cyan uppercase tracking-widest">
+                    <span class="w-2.5 h-2.5 rounded-full bg-tech-mint animate-ping"></span> 2nd Year CS Student • Active Dev
+                </div>
+                
+                <h1 class="font-extrabold text-4xl sm:text-5xl md:text-6xl tracking-tight leading-[1.1]">
+                    Developing systems that solve <span class="text-transparent bg-clip-text bg-gradient-to-r from-tech-indigo via-tech-violet to-tech-cyan">real-world constraints</span>.
+                </h1>
+                
+                <p class="text-base sm:text-lg text-slate-400 max-w-xl leading-relaxed">
+                    I focus on building functional mobile products, lightweight web applications, and offline-capable AI tools configured for practical usability.
+                </p>
+
+                <!-- Core positioning badge -->
+                <div class="p-4 bg-white/[0.02] border border-white/5 rounded-xl flex items-start gap-4">
+                    <div class="p-2 rounded bg-tech-indigo/10 text-tech-indigo shrink-0">
+                        <i data-lucide="terminal" class="w-5 h-5"></i>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed font-mono italic">
+                        "Computer Science student focused on Full-Stack Web Development with experience in Android systems, backend development, and AI-assisted tools."
+                    </p>
+                </div>
+                
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+                    <a href="#projects" class="px-8 py-4 bg-gradient-to-r from-tech-indigo to-tech-violet hover:from-tech-indigo/90 hover:to-tech-violet/90 text-white font-bold text-sm rounded-xl transition-all duration-300 text-center shadow-[0_0_20px_rgba(99,102,241,0.2)] hover:scale-[1.01] active:scale-[0.98]">
+                        View Systems Archive
+                    </a>
+                    <a href="#contact" class="px-8 py-4 bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold text-sm rounded-xl transition-all duration-300 text-center active:scale-[0.98]">
+                        Initiate Connection
+                    </a>
+                </div>
+            </div>
+
+            <!-- Hero Right: Interactive Code Console Widget -->
+            <div id="console" class="lg:col-span-6 w-full animate-float-slow">
+                <div class="bg-dark-panel rounded-2xl border border-white/10 overflow-hidden shadow-2xl shadow-black/80">
+                    
+                    <!-- Console Header Buttons -->
+                    <div class="px-5 py-4 bg-dark-bg border-b border-white/5 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-red-500/80"></span>
+                            <span class="w-3 h-3 rounded-full bg-yellow-500/80"></span>
+                            <span class="w-3 h-3 rounded-full bg-green-500/80"></span>
+                        </div>
+                        <div class="flex gap-1">
+                            <!-- Console Tab Buttons -->
+                            <button onclick="switchTab('tab-about')" id="btn-tab-about" class="px-3 py-1 rounded text-xs font-mono font-bold text-white bg-white/5 border border-white/10 transition-colors">about.js</button>
+                            <button onclick="switchTab('tab-skills')" id="btn-tab-skills" class="px-3 py-1 rounded text-xs font-mono font-bold text-slate-400 hover:text-white hover:bg-white/5 transition-colors">skills.json</button>
+                            <button onclick="switchTab('tab-terminal')" id="btn-tab-terminal" class="px-3 py-1 rounded text-xs font-mono font-bold text-slate-400 hover:text-white hover:bg-white/5 transition-colors">system.sh</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Console Body -->
+                    <div class="p-6 font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto h-[280px]">
+                        
+                        <!-- TAB: ABOUT -->
+                        <div id="tab-about" class="space-y-3">
+                            <p class="text-slate-500">// Personal developer runtime configuration</p>
+                            <p><span class="text-tech-indigo">const</span> developer = {</p>
+                            <p class="pl-5">name: <span class="text-tech-cyan">'Kirby Paladan'</span>,</p>
+                            <p class="pl-5">age: <span class="text-tech-cyan">19</span>,</p>
+                            <p class="pl-5">status: <span class="text-tech-cyan">'2nd Year CS Student'</span>,</p>
+                            <p class="pl-5">focus: [<span class="text-tech-violet">'Agentic AI'</span>, <span class="text-tech-violet">'Fullstack Web'</span>, <span class="text-tech-violet">'Local LLM Orchestration'</span>],</p>
+                            <p class="pl-5">philosophy: <span class="text-tech-cyan">'Build working systems to solve real problems'</span></p>
+                            <p>};</p>
+                            <p class="text-slate-400">console.log(developer.status);</p>
+                            <p class="text-tech-mint">&gt; "2nd Year CS Student with practical experience"</p>
+                        </div>
+
+                        <!-- TAB: SKILLS -->
+                        <div id="tab-skills" class="hidden space-y-3">
+                            <p class="text-slate-500">// Technical competency matrices</p>
+                            <p>{</p>
+                            <p class="pl-5"><span class="text-tech-violet">"languages"</span>: ["C++", "Go", "Python", "JavaScript", "TypeScript"],</p>
+                            <p class="pl-5"><span class="text-tech-violet">"aiSystems"</span>: ["Agentic Swarms", "RAG Systems", "Local LLM Orchestration"],</p>
+                            <p class="pl-5"><span class="text-tech-violet">"webDev"</span>: ["Fullstack Deployments", "API Design", "PostgreSQL"],</p>
+                            <p class="pl-5"><span class="text-tech-violet">"hardware"</span>: ["Arduino Embedded Projects", "Linux Deployments"]</p>
+                            <p>}</p>
+                        </div>
+
+                        <!-- TAB: TERMINAL -->
+                        <div id="tab-terminal" class="hidden space-y-4">
+                            <div class="flex items-center gap-2">
+                                <span class="text-tech-mint">kirby@system-node:~$</span>
+                                <span class="text-white terminal-cursor">./check_status.sh</span>
+                            </div>
+                            <div class="space-y-1 text-slate-400">
+                                <p>[ OK ] Fetching system build status...</p>
+                                <p>[ OK ] DB connection pool initiated.</p>
+                                <p>[ OK ] Flagship Project: Offline AI-Powered IDE (Local AI OS)</p>
+                                <p>[ OK ] Network state: Offline AI instances active.</p>
+                            </div>
+                            <div class="text-tech-cyan font-bold animate-pulse">
+                                Ready for internship assignment integration.
+                            </div>
+                        </div>
+
+                    </div>
+                    
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Interactive Status Tracker Cards -->
+    <section id="about" class="py-12 border-t border-b border-white/5 bg-dark-panel/40 px-6">
+        <div class="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="p-6 bg-dark-panel/60 border border-white/5 rounded-xl flex items-center gap-4 hover:border-tech-indigo/30 transition-all">
+                <div class="p-3 bg-tech-indigo/10 text-tech-indigo rounded-lg"><i data-lucide="award" class="w-5 h-5"></i></div>
+                <div>
+                    <span class="block text-2xl font-bold font-mono text-white">19yo</span>
+                    <span class="text-xs text-slate-400 uppercase tracking-wider">Fast Learning CS Student</span>
+                </div>
+            </div>
+            <div class="p-6 bg-dark-panel/60 border border-white/5 rounded-xl flex items-center gap-4 hover:border-tech-cyan/30 transition-all">
+                <div class="p-3 bg-tech-cyan/10 text-tech-cyan rounded-lg"><i data-lucide="layers" class="w-5 h-5"></i></div>
+                <div>
+                    <span class="block text-2xl font-bold font-mono text-white">Multi</span>
+                    <span class="text-xs text-slate-400 uppercase tracking-wider">Platform Adaptability</span>
+                </div>
+            </div>
+            <div class="p-6 bg-dark-panel/60 border border-white/5 rounded-xl flex items-center gap-4 hover:border-tech-violet/30 transition-all">
+                <div class="p-3 bg-tech-violet/10 text-tech-violet rounded-lg"><i data-lucide="zap" class="w-5 h-5"></i></div>
+                <div>
+                    <span class="block text-2xl font-bold font-mono text-white">Rapid</span>
+                    <span class="text-xs text-slate-400 uppercase tracking-wider">Functional Prototyping</span>
+                </div>
+            </div>
+            <div class="p-6 bg-dark-panel/60 border border-white/5 rounded-xl flex items-center gap-4 hover:border-tech-mint/30 transition-all">
+                <div class="p-3 bg-tech-mint/10 text-tech-mint rounded-lg"><i data-lucide="cpu" class="w-5 h-5"></i></div>
+                <div>
+                    <span class="block text-2xl font-bold font-mono text-white">Agent</span>
+                    <span class="text-xs text-slate-400 uppercase tracking-wider">Autonomous AI Focus</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Systems Showcase Section (Alternating/Consistent Large Box Layout) -->
+    <section id="projects" class="py-20 px-6">
+        <div class="max-w-7xl mx-auto">
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+                <div>
+                    <span class="text-xs font-mono font-bold tracking-widest uppercase text-tech-cyan">Systems Showcase</span>
+                    <h2 class="font-extrabold text-3xl sm:text-4xl text-white mt-1">Functional Implementations</h2>
+                </div>
+                
+                <!-- Filter Switchboard -->
+                <div class="flex flex-wrap gap-2 p-1 bg-dark-panel border border-white/5 rounded-lg">
+                    <button onclick="filterProjects('all')" id="filter-all" class="px-4 py-2 text-xs font-bold rounded-md font-mono bg-tech-indigo text-white transition-all">ALL_SYSTEMS</button>
+                    <button onclick="filterProjects('ai')" id="filter-ai" class="px-4 py-2 text-xs font-bold rounded-md font-mono text-slate-400 hover:text-white transition-all">AI_PLATS</button>
+                    <button onclick="filterProjects('web')" id="filter-web" class="px-4 py-2 text-xs font-bold rounded-md font-mono text-slate-400 hover:text-white transition-all">WEB_DEPLOY</button>
+                    <button onclick="filterProjects('mobile')" id="filter-mobile" class="px-4 py-2 text-xs font-bold rounded-md font-mono text-slate-400 hover:text-white transition-all">MOBILE_SYS</button>
+                </div>
+            </div>
+
+            <!-- Dynamic Project Cards Wrapper (all full-width) -->
+            <div class="space-y-12">
+                
+                <!-- Project 1: Offline AI-Powered IDE (New Flagship) -->
+                <div class="project-item ai bg-dark-panel/40 border border-white/5 rounded-2xl p-6 sm:p-10 hover:border-tech-indigo/40 transition-all duration-300 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-80 h-80 bg-tech-indigo/5 rounded-full blur-3xl"></div>
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+                        <div class="lg:col-span-5 space-y-5">
+                            <span class="px-3 py-1 rounded bg-tech-indigo/15 text-tech-indigo text-xs font-bold tracking-widest font-mono uppercase">Current Flagship Project</span>
+                            <h3 class="font-extrabold text-2xl sm:text-3xl text-white">Offline AI-Powered IDE</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed font-sans">
+                                A highly trusted personal AI engineering operating system. Built to enable locally executed software generation, executing planning, review, testing, and workspace knowledge graphs without sending tokens to cloud networks.
+                            </p>
+                            
+                            <!-- Detailed Highlights -->
+                            <div class="grid grid-cols-2 gap-2 text-xs text-slate-400 font-mono">
+                                <span class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-tech-indigo"></i> Agent Swarms</span>
+                                <span class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-tech-indigo"></i> Feedback Loop</span>
+                                <span class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-tech-indigo"></i> Trust Scoring</span>
+                                <span class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-tech-indigo"></i> RAG context</span>
+                            </div>
+
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 rounded bg-white/5 border border-white/5 text-xs text-tech-cyan font-mono">Python</span>
+                                <span class="px-3 py-1 rounded bg-white/5 border border-white/5 text-xs text-tech-cyan font-mono">Go Core</span>
+                                <span class="px-3 py-1 rounded bg-white/5 border border-white/5 text-xs text-tech-cyan font-mono">Llama.cpp</span>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-7">
+                            <div onclick="openLightbox('ai-ide.png', 'ide-fallback')" class="relative bg-dark-bg rounded-xl border border-white/10 overflow-hidden shadow-2xl cursor-zoom-in hover:brightness-110 transition-all duration-300 group/screen">
+                                <div class="px-4 py-2.5 bg-dark-panel border-b border-white/5 flex items-center justify-between pointer-events-none">
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-red-500/20"></span>
+                                        <span class="w-2.5 h-2.5 rounded-full bg-yellow-500/20"></span>
+                                        <span class="w-2.5 h-2.5 rounded-full bg-green-500/20"></span>
+                                    </div>
+                                    <span class="text-[10px] font-mono text-slate-500">ide.core_os</span>
+                                    <div class="w-8"></div>
+                                </div>
+                                <div class="relative aspect-[16/10] bg-dark-panel overflow-hidden">
+                                    <img id="ide-img" src="ai-ide.png" alt="AI Offline Code Editor Interface" class="w-full h-full object-cover object-center block" onerror="this.dataset.hasImage='false'; this.style.display='none'; document.getElementById('ide-fallback').classList.remove('hidden')">
+                                    <div id="ide-fallback" class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
+                                        <div class="w-12 h-12 rounded-full bg-dark-bg border border-white/5 flex items-center justify-center text-tech-indigo mb-3 animate-pulse">
+                                            <i data-lucide="code" class="w-6 h-6"></i>
+                                        </div>
+                                        <h4 class="font-bold text-sm text-white">AI IDE Engine Active</h4>
+                                        <p class="text-xs text-slate-400 mt-1 max-w-xs">Click to view local agent swarm logs.</p>
+                                    </div>
+                                    <div class="absolute inset-0 bg-dark-bg/40 opacity-0 group-hover/screen:opacity-100 flex items-center justify-center transition-opacity duration-300">
+                                        <div class="p-3 rounded-full bg-black/60 border border-white/20 text-white">
+                                            <i data-lucide="maximize-2" class="w-5 h-5"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2: Pamanang Bayan (Indigenous Preservation System) -->
+                <div class="project-item web bg-dark-panel/40 border border-white/5 rounded-2xl p-6 sm:p-10 hover:border-tech-indigo/40 transition-all duration-300 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-80 h-80 bg-tech-indigo/5 rounded-full blur-3xl"></div>
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+                        <div class="lg:col-span-5 space-y-5">
+                            <span class="px-3 py-1 rounded bg-tech-indigo/15 text-tech-indigo text-xs font-bold tracking-widest font-mono uppercase">Live Deployed Web System</span>
+                            <h3 class="font-extrabold text-2xl sm:text-3xl text-white">Pamanang Bayan</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed font-sans">
+                                A live production web platform configured for cultural preservation, indigenous knowledge protection, and localized mapping. Successfully stores and organizes heritage documentation.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 rounded bg-white/5 border border-white/5 text-xs text-tech-cyan font-mono">React/Next.js</span>
+                                <span class="px-3 py-1 rounded bg-white/5 border border-white/5 text-xs text-tech-cyan font-mono">Vercel Deploy</span>
+                                <span class="px-3 py-1 rounded bg-white/5 border border-white/5 text-xs text-tech-cyan font-mono">PostgreSQL</span>
+                            </div>
+                            <div class="pt-2 flex flex-wrap gap-4 items-center font-sans">
+                                <a href="https://parsucis-alpha.vercel.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-bold text-tech-cyan hover:text-white transition-all active:scale-[0.98]">
+                                    Launch Sandbox <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                                </a>
+                                <button onclick="openSpecDrawer()" class="inline-flex items-center gap-2 text-xs font-mono font-bold px-4 py-2 border border-white/10 hover:border-tech-indigo/50 hover:bg-tech-indigo/10 rounded-lg text-slate-300 hover:text-white transition-all active:scale-[0.98]">
+                                    <i data-lucide="settings" class="w-3.5 h-3.5"></i> VIEW_SYSTEM_SPECS
+                                </button>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-7">
+                            <div onclick="openLightbox('pamanang-bayan.png', 'sandbox-fallback')" class="relative bg-dark-bg rounded-xl border border-white/10 overflow-hidden shadow-2xl cursor-zoom-in hover:brightness-110 transition-all duration-300 group/screen">
+                                <div class="px-4 py-2.5 bg-dark-panel border-b border-white/5 flex items-center justify-between pointer-events-none">
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-red-500/20"></span>
+                                        <span class="w-2.5 h-2.5 rounded-full bg-yellow-500/20"></span>
+                                        <span class="w-2.5 h-2.5 rounded-full bg-green-500/20"></span>
+                                    </div>
+                                    <span class="text-[10px] font-mono text-slate-500">parsucis-alpha.vercel.app</span>
+                                    <div class="w-8"></div>
+                                </div>
+                                <div class="relative aspect-[16/10] bg-dark-panel overflow-hidden">
+                                    <img id="sandbox-img" src="pamanang-bayan.png" alt="Parsucis Alpha System Dashboard" class="w-full h-full object-cover object-top block" onerror="this.dataset.hasImage='false'; this.style.display='none'; document.getElementById('sandbox-fallback').classList.remove('hidden')">
+                                    <div id="sandbox-fallback" class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
+                                        <div class="w-12 h-12 rounded-full bg-dark-bg border border-white/5 flex items-center justify-center text-tech-indigo mb-3 animate-pulse">
+                                            <i data-lucide="monitor" class="w-6 h-6"></i>
+                                        </div>
+                                        <h4 class="font-bold text-sm text-white">Live System Sandbox Active</h4>
+                                        <p class="text-xs text-slate-400 mt-1 max-w-xs">Click to view local mockup layout specifications.</p>
+                                    </div>
+                                    <div class="absolute inset-0 bg-dark-bg/40 opacity-0 group-hover/screen:opacity-100 flex items-center justify-center transition-opacity duration-300">
+                                        <div class="p-3 rounded-full bg-black/60 border border-white/20 text-white">
+                                            <i data-lucide="maximize-2" class="w-5 h-5"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3: Jarvis Personal AI assistant -->
+                <div class="project-item ai bg-dark-panel/40 border border-white/5 rounded-2xl p-6 sm:p-10 hover:border-tech-violet/40 transition-all duration-300 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-80 h-80 bg-tech-violet/5 rounded-full blur-3xl"></div>
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+                        <div class="lg:col-span-5 space-y-5">
+                            <span class="px-3 py-1 rounded bg-tech-violet/15 text-tech-violet text-xs font-bold tracking-widest font-mono uppercase">Local Agentic System</span>
+                            <h3 class="font-extrabold text-2xl sm:text-3xl text-white">Jarvis</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed font-sans">
+                                Personal AI assistant focusing on shell command execution, modular learning algorithms, and local system integration. Employs robust context and skill management rules.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 rounded bg-white/5 border border-white/5 text-xs text-tech-violet font-mono">Python</span>
+                                <span class="px-3 py-1 rounded bg-white/5 border border-white/5 text-xs text-tech-violet font-mono">Local Orchestration</span>
+                                <span class="px-3 py-1 rounded bg-white/5 border border-white/5 text-xs text-tech-violet font-mono">Tool Integration</span>
+                            </div>
+                            <div class="pt-2">
+                                <span class="text-xs text-tech-violet font-bold flex items-center gap-1.5 font-mono">
+                                    STATUS: JARVIS_ACTIVE <i data-lucide="check-circle" class="w-3.5 h-3.5 animate-pulse"></i>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-7">
+                            <div onclick="openLightbox('ai-assistant.png', 'ai-fallback')" class="relative bg-dark-bg rounded-xl border border-white/10 overflow-hidden shadow-2xl cursor-zoom-in hover:brightness-110 transition-all duration-300 group/screen">
+                                <div class="px-4 py-2.5 bg-dark-panel border-b border-white/5 flex items-center justify-between pointer-events-none">
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-red-500/20"></span>
+                                        <span class="w-2.5 h-2.5 rounded-full bg-yellow-500/20"></span>
+                                        <span class="w-2.5 h-2.5 rounded-full bg-green-500/20"></span>
+                                    </div>
+                                    <span class="text-[10px] font-mono text-slate-500">jarvis-terminal.sh</span>
+                                    <div class="w-8"></div>
+                                </div>
+                                <div class="relative aspect-[16/10] bg-dark-panel overflow-hidden">
+                                    <img id="ai-img" src="ai-assistant.png" alt="Offline AI Assistant Control Center" class="w-full h-full object-cover object-center block" onerror="this.dataset.hasImage='false'; this.style.display='none'; document.getElementById('ai-fallback').classList.remove('hidden')">
+                                    <div id="ai-fallback" class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
+                                        <div class="w-12 h-12 rounded-full bg-dark-bg border border-white/5 flex items-center justify-center text-tech-violet mb-3 animate-pulse">
+                                            <i data-lucide="cpu" class="w-6 h-6"></i>
+                                        </div>
+                                        <h4 class="font-bold text-sm text-white">AI Jarvis Active</h4>
+                                        <p class="text-xs text-slate-400 mt-1 max-w-xs">Click to view terminal execution pipelines.</p>
+                                    </div>
+                                    <div class="absolute inset-0 bg-dark-bg/40 opacity-0 group-hover/screen:opacity-100 flex items-center justify-center transition-opacity duration-300">
+                                        <div class="p-3 rounded-full bg-black/60 border border-white/20 text-white">
+                                            <i data-lucide="maximize-2" class="w-5 h-5"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4: Emergency Offline Messaging Application -->
+                <div class="project-item mobile bg-dark-panel/40 border border-white/5 rounded-2xl p-6 sm:p-10 hover:border-tech-cyan/40 transition-all duration-300 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-80 h-80 bg-tech-cyan/5 rounded-full blur-3xl"></div>
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+                        <div class="lg:col-span-5 space-y-5">
+                            <span class="px-3 py-1 rounded bg-tech-cyan/15 text-tech-cyan text-xs font-bold tracking-widest font-mono uppercase">Android Mobile Infrastructure</span>
+                            <h3 class="font-extrabold text-2xl sm:text-3xl text-white">Emergency Offline Messaging</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed font-sans">
+                                Developed specifically for local P2P wifi communications during disaster and rescue situations. Allows emergency notification loops when central cellular carriers are disabled.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 rounded bg-white/5 border border-white/5 text-xs text-tech-cyan font-mono">P2P Routing</span>
+                                <span class="px-3 py-1 rounded bg-white/5 border border-white/5 text-xs text-tech-cyan font-mono">Android SDK</span>
+                                <span class="px-3 py-1 rounded bg-white/5 border border-white/5 text-xs text-tech-cyan font-mono">Disaster Tech</span>
+                            </div>
+                            <div class="pt-2">
+                                <span class="text-xs text-tech-cyan font-bold flex items-center gap-1.5 font-mono">
+                                    STATUS: HOTSPOT_EMERGENCY_READY <i data-lucide="check-circle" class="w-3.5 h-3.5 animate-pulse"></i>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-7">
+                            <div onclick="openLightbox('hotspot-app.png', 'hotspot-fallback')" class="relative bg-dark-bg rounded-xl border border-white/10 overflow-hidden shadow-2xl cursor-zoom-in hover:brightness-110 transition-all duration-300 group/screen">
+                                <div class="px-4 py-2.5 bg-dark-panel border-b border-white/5 flex items-center justify-between pointer-events-none">
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-red-500/20"></span>
+                                        <span class="w-2.5 h-2.5 rounded-full bg-yellow-500/20"></span>
+                                        <span class="w-2.5 h-2.5 rounded-full bg-green-500/20"></span>
+                                    </div>
+                                    <span class="text-[10px] font-mono text-slate-500">hotspot-messaging.app</span>
+                                    <div class="w-8"></div>
+                                </div>
+                                <div class="relative aspect-[16/10] bg-dark-panel overflow-hidden">
+                                    <img id="hotspot-img" src="hotspot-app.png" alt="Offline Hotspot Messaging System Interface" class="w-full h-full object-cover object-center block" onerror="this.dataset.hasImage='false'; this.style.display='none'; document.getElementById('hotspot-fallback').classList.remove('hidden')">
+                                    <div id="hotspot-fallback" class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
+                                        <div class="w-12 h-12 rounded-full bg-dark-bg border border-white/5 flex items-center justify-center text-tech-cyan mb-3 animate-pulse">
+                                            <i data-lucide="smartphone" class="w-6 h-6"></i>
+                                        </div>
+                                        <h4 class="font-bold text-sm text-white">Mobile Hotspot System</h4>
+                                        <p class="text-xs text-slate-400 mt-1 max-w-xs">Click to inspect offline routing telemetry.</p>
+                                    </div>
+                                    <div class="absolute inset-0 bg-dark-bg/40 opacity-0 group-hover/screen:opacity-100 flex items-center justify-center transition-opacity duration-300">
+                                        <div class="p-3 rounded-full bg-black/60 border border-white/20 text-white">
+                                            <i data-lucide="maximize-2" class="w-5 h-5"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Development Philosophy Manifest Section -->
+    <section class="py-20 border-t border-white/5 bg-dark-panel/10 px-6">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-xs font-mono font-bold tracking-widest uppercase text-tech-cyan">Philosophy</span>
+                <h2 class="font-extrabold text-3xl sm:text-4xl text-white mt-1">My Development Philosophy</h2>
+            </div>
+
+            <!-- Philosophy Grid Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 font-sans">
+                <div class="p-6 bg-dark-panel border border-white/5 rounded-xl hover:border-tech-indigo transition-colors">
+                    <h3 class="font-bold text-lg text-white mb-2">Build for Practical Use</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        I build projects primarily to solve real-world problems. I value rapid, highly optimized functional prototyping over simply generating portfolio placeholders.
+                    </p>
+                </div>
+                <div class="p-6 bg-dark-panel border border-white/5 rounded-xl hover:border-tech-cyan transition-colors">
+                    <h3 class="font-bold text-lg text-white mb-2">Local & Resource-First AI</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        I prioritize localized, offline artificial intelligence environments. I believe in orchestrating multiple specialized models to mitigate external api service dependencies.
+                    </p>
+                </div>
+                <div class="p-6 bg-dark-panel border border-white/5 rounded-xl hover:border-tech-indigo transition-colors">
+                    <h3 class="font-bold text-lg text-white mb-2">Reliability & Architecture</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        I prioritize architecture and verification. My code bases are structured with a heavy focus on security boundaries, deep execution tracing, and reliable data synchronization models.
+                    </p>
+                </div>
+                <div class="p-6 bg-dark-panel border border-white/5 rounded-xl hover:border-tech-cyan transition-colors">
+                    <h3 class="font-bold text-lg text-white mb-2">Multi-Model Agent Swarms</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Interested in agentic architectures, automated verification workflows, and decentralized networks. I build software that coordinates autonomous agents to execute complex operations.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modern Skills Switchboard -->
+    <section id="skills" class="py-20 border-t border-white/5 bg-dark-panel/20 px-6">
+        <div class="max-w-7xl mx-auto">
+            
+            <div class="text-center max-w-xl mx-auto mb-16">
+                <span class="text-xs font-mono font-bold tracking-widest uppercase text-tech-cyan">Tech Matrix</span>
+                <h2 class="font-extrabold text-3xl sm:text-4xl text-white mt-1">Acquired Specializations</h2>
+                <p class="text-slate-400 text-sm sm:text-base mt-2">Explore the tools, frameworks, and workflows I leverage to build functional systems.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Category 1 -->
+                <div class="indigo-glow bg-dark-panel border border-white/5 rounded-2xl p-6 transition-all duration-300 relative group">
+                    <div class="absolute top-4 right-4 text-tech-indigo group-hover:scale-110 transition-transform"><i data-lucide="globe" class="w-5 h-5"></i></div>
+                    <h3 class="font-mono font-bold text-xs text-tech-indigo uppercase tracking-wider mb-4">Core Languages</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-center gap-3 text-slate-300 text-sm">
+                            <span class="w-1.5 h-1.5 rounded-full bg-tech-indigo"></span>
+                            Go (Backend Architecture)
+                        </li>
+                        <li class="flex items-center gap-3 text-slate-300 text-sm">
+                            <span class="w-1.5 h-1.5 rounded-full bg-tech-indigo"></span>
+                            C++ (Performance Systems)
+                        </li>
+                        <li class="flex items-center gap-3 text-slate-300 text-sm">
+                            <span class="w-1.5 h-1.5 rounded-full bg-tech-indigo"></span>
+                            Python & JS/TypeScript
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Category 2 -->
+                <div class="cyan-glow bg-dark-panel border border-white/5 rounded-2xl p-6 transition-all duration-300 relative group">
+                    <div class="absolute top-4 right-4 text-tech-cyan group-hover:scale-110 transition-transform"><i data-lucide="cpu" class="w-5 h-5"></i></div>
+                    <h3 class="font-mono font-bold text-xs text-tech-cyan uppercase tracking-wider mb-4">AI & LLM Orchestration</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-center gap-3 text-slate-300 text-sm">
+                            <span class="w-1.5 h-1.5 rounded-full bg-tech-cyan"></span>
+                            Agentic AI Swarm Orchestration
+                        </li>
+                        <li class="flex items-center gap-3 text-slate-300 text-sm">
+                            <span class="w-1.5 h-1.5 rounded-full bg-tech-cyan"></span>
+                            RAG Context & Memory Systems
+                        </li>
+                        <li class="flex items-center gap-3 text-slate-300 text-sm">
+                            <span class="w-1.5 h-1.5 rounded-full bg-tech-cyan"></span>
+                            Vector Databases & Embeddings
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Category 3 -->
+                <div class="indigo-glow bg-dark-panel border border-white/5 rounded-2xl p-6 transition-all duration-300 relative group">
+                    <div class="absolute top-4 right-4 text-tech-indigo group-hover:scale-110 transition-transform"><i data-lucide="database" class="w-5 h-5"></i></div>
+                    <h3 class="font-mono font-bold text-xs text-tech-indigo uppercase tracking-wider mb-4">Backend & Databases</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-center gap-3 text-slate-300 text-sm">
+                            <span class="w-1.5 h-1.5 rounded-full bg-tech-indigo"></span>
+                            PostgreSQL Relational DB Design
+                        </li>
+                        <li class="flex items-center gap-3 text-slate-300 text-sm">
+                            <span class="w-1.5 h-1.5 rounded-full bg-tech-indigo"></span>
+                            System Synchronization Architectures
+                        </li>
+                        <li class="flex items-center gap-3 text-slate-300 text-sm">
+                            <span class="w-1.5 h-1.5 rounded-full bg-tech-indigo"></span>
+                            Express.js API routing integration
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Category 4 -->
+                <div class="cyan-glow bg-dark-panel border border-white/5 rounded-2xl p-6 transition-all duration-300 relative group">
+                    <div class="absolute top-4 right-4 text-tech-cyan group-hover:scale-110 transition-transform"><i data-lucide="smartphone" class="w-5 h-5"></i></div>
+                    <h3 class="font-mono font-bold text-xs text-tech-cyan uppercase tracking-wider mb-4">Embedded & Hardware</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-center gap-3 text-slate-300 text-sm">
+                            <span class="w-1.5 h-1.5 rounded-full bg-tech-cyan"></span>
+                            Arduino Programming & Prototyping
+                        </li>
+                        <li class="flex items-center gap-3 text-slate-300 text-sm">
+                            <span class="w-1.5 h-1.5 rounded-full bg-tech-cyan"></span>
+                            Hardware/Software Systems Interfacing
+                        </li>
+                        <li class="flex items-center gap-3 text-slate-300 text-sm">
+                            <span class="w-1.5 h-1.5 rounded-full bg-tech-cyan"></span>
+                            Sensors & Actuators Control logic
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Category 5 -->
+                <div class="indigo-glow bg-dark-panel border border-white/5 rounded-2xl p-6 transition-all duration-300 relative group">
+                    <div class="absolute top-4 right-4 text-tech-indigo group-hover:scale-110 transition-transform"><i data-lucide="terminal" class="w-5 h-5"></i></div>
+                    <h3 class="font-mono font-bold text-xs text-tech-indigo uppercase tracking-wider mb-4">Operating Systems</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-center gap-3 text-slate-300 text-sm">
+                            <span class="w-1.5 h-1.5 rounded-full bg-tech-indigo"></span>
+                            Linux System Orchestration
+                        </li>
+                        <li class="flex items-center gap-3 text-slate-300 text-sm">
+                            <span class="w-1.5 h-1.5 rounded-full bg-tech-indigo"></span>
+                            Kali Linux / Security Environments
+                        </li>
+                        <li class="flex items-center gap-3 text-slate-300 text-sm">
+                            <span class="w-1.5 h-1.5 rounded-full bg-tech-indigo"></span>
+                            System-level performance tracing
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Category 6 -->
+                <div class="cyan-glow bg-dark-panel border border-white/5 rounded-2xl p-6 transition-all duration-300 relative group">
+                    <div class="absolute top-4 right-4 text-tech-cyan group-hover:scale-110 transition-transform"><i data-lucide="shield" class="w-5 h-5"></i></div>
+                    <h3 class="font-mono font-bold text-xs text-tech-cyan uppercase tracking-wider mb-4">Security & Extra</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-center gap-3 text-slate-300 text-sm">
+                            <span class="w-1.5 h-1.5 rounded-full bg-tech-cyan"></span>
+                            Basic Pentesting and Auditing
+                        </li>
+                        <li class="flex items-center gap-3 text-slate-300 text-sm">
+                            <span class="w-1.5 h-1.5 rounded-full bg-tech-cyan"></span>
+                            Experimental Game Development Prototypes
+                        </li>
+                        <li class="flex items-center gap-3 text-slate-300 text-sm">
+                            <span class="w-1.5 h-1.5 rounded-full bg-tech-cyan"></span>
+                            Rapid custom automation scripts
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Modern Connection Section (No Dead Form Fields) -->
+    <section id="contact" class="py-24 border-t border-white/5 px-6 relative">
+        <div class="max-w-4xl mx-auto">
+            
+            <div class="text-center max-w-xl mx-auto mb-16">
+                <span class="text-xs font-mono font-bold tracking-widest uppercase text-tech-cyan">Active Channels</span>
+                <h2 class="font-extrabold text-3xl sm:text-4xl text-white mt-1">Direct Connection Hub</h2>
+                <p class="text-slate-400 text-sm mt-2">Looking for an adaptable Computer Science intern or full-stack collaborator? Connect directly through my verified paths below.</p>
+            </div>
+
+            <!-- Sleek Interactive Panel Card -->
+            <div class="bg-dark-panel border border-white/10 rounded-2xl p-8 sm:p-12 shadow-2xl relative overflow-hidden text-center group">
+                <div class="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-tech-indigo via-tech-violet to-tech-cyan"></div>
+                <div class="absolute top-0 right-0 w-64 h-64 bg-tech-indigo/5 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="max-w-md mx-auto space-y-6 relative z-10">
+                    <div class="w-16 h-16 rounded-2xl bg-tech-indigo/10 border border-tech-indigo/20 flex items-center justify-center text-tech-indigo mx-auto animate-pulse">
+                        <i data-lucide="mail" class="w-8 h-8"></i>
+                    </div>
+
+                    <h3 class="font-extrabold text-xl sm:text-2xl text-white">Let's build functional systems.</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        I am currently accepting inquiries regarding junior engineering roles, system architecture collaborations, and technical partnerships.
+                    </p>
+
+                    <!-- Interactive clipboard copy block -->
+                    <div class="p-2 bg-dark-bg/80 border border-white/5 rounded-xl flex flex-col sm:flex-row items-center gap-2 justify-between">
+                        <span id="dev-email" class="font-mono text-xs sm:text-sm text-slate-300 px-3 py-2 select-all font-mono">
+                            kirbypaladan24@gmail.com
+                        </span>
+                        
+                        <button onclick="copyEmailToClipboard()" id="copy-btn" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-gradient-to-r from-tech-indigo to-tech-violet text-white font-mono font-bold text-xs uppercase tracking-wider transition-all duration-300 hover:scale-[1.02] shadow-lg shadow-tech-indigo/10 active:scale-[0.98]">
+                            <i id="copy-icon" data-lucide="copy" class="w-4 h-4"></i>
+                            <span id="copy-text">COPY_EMAIL_ADR</span>
+                        </button>
+                    </div>
+
+                    <!-- Direct System Links -->
+                    <div class="pt-6 border-t border-white/5 flex justify-center items-center gap-6">
+                        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-xs font-mono text-slate-400 hover:text-tech-cyan transition-colors">
+                            <i data-lucide="github" class="w-4 h-4"></i> GITHUB_PORTAL
+                        </a>
+                        <span class="text-white/10">•</span>
+                        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-xs font-mono text-slate-400 hover:text-tech-indigo transition-colors">
+                            <i data-lucide="linkedin" class="w-4 h-4"></i> LINKEDIN_NODE
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Pamanang Bayan Interactive Tech Spec Drawer (Sliding Overlay) -->
+    <div id="tech-spec-drawer" class="fixed inset-y-0 right-0 z-50 w-full sm:max-w-2xl bg-dark-panel border-l border-white/10 shadow-2xl flex flex-col translate-x-full transition-transform duration-500 ease-in-out">
+        
+        <!-- Drawer Header -->
+        <div class="p-6 bg-dark-bg border-b border-white/5 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="p-2 rounded bg-tech-indigo/10 text-tech-indigo">
+                    <i data-lucide="cpu" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 class="font-extrabold text-sm text-white font-mono uppercase tracking-wider">SYSTEM_SPECS_SHEET</h3>
+                    <p class="text-[10px] text-slate-400 font-mono">Platform Audit & Architecture Logs</p>
+                </div>
+            </div>
+            <button onclick="closeSpecDrawer()" class="p-2 rounded bg-white/5 border border-white/10 text-slate-400 hover:text-white transition-all active:scale-[0.95]">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+        </div>
+
+        <!-- Drawer Spec Navigation Tabs -->
+        <div class="px-6 py-3 bg-dark-panel border-b border-white/5 flex gap-2 overflow-x-auto">
+            <button onclick="switchSpecTab('spec-overview')" id="btn-spec-overview" class="px-3 py-1.5 rounded font-mono text-xs font-bold text-white bg-white/5 border border-white/10">overview.log</button>
+            <button onclick="switchSpecTab('spec-architecture')" id="btn-spec-architecture" class="px-3 py-1.5 rounded font-mono text-xs font-bold text-slate-400 hover:text-white transition-all">database_sync.xml</button>
+            <button onclick="switchSpecTab('spec-files')" id="btn-spec-files" class="px-3 py-1.5 rounded font-mono text-xs font-bold text-slate-400 hover:text-white transition-all">routing_table.json</button>
+            <button onclick="switchSpecTab('spec-i18n')" id="btn-spec-i18n" class="px-3 py-1.5 rounded font-mono text-xs font-bold text-slate-400 hover:text-white transition-all">localization.conf</button>
+        </div>
+
+        <!-- Drawer Body -->
+        <div class="flex-1 overflow-y-auto p-6 space-y-6 font-mono text-xs sm:text-sm">
+            
+            <!-- SPEC TAB: OVERVIEW -->
+            <div id="spec-overview" class="space-y-4">
+                <p class="text-slate-500">// Project Identity parameters</p>
+                <div class="grid grid-cols-2 gap-4 bg-dark-bg/60 p-4 border border-white/5 rounded-xl">
+                    <div>
+                        <span class="block text-[10px] text-slate-400 uppercase">Brand Scope</span>
+                        <span class="text-white font-semibold">Pamanang Bayan</span>
+                    </div>
+                    <div>
+                        <span class="block text-[10px] text-slate-400 uppercase">License Scope</span>
+                        <span class="text-tech-cyan font-semibold">Proprietary ( Kirby Paladan )</span>
+                    </div>
+                    <div>
+                        <span class="block text-[10px] text-slate-400 uppercase">Audited Files</span>
+                        <span class="text-white font-semibold">181 Total Files</span>
+                    </div>
+                    <div>
+                        <span class="block text-[10px] text-slate-400 uppercase">PWA cache version</span>
+                        <span class="text-tech-indigo font-semibold">v36 (pamanang-bayan)</span>
+                    </div>
+                </div>
+
+                <p class="text-slate-500 mt-4">// Active Infrastructure Endpoints</p>
+                <div class="space-y-2 bg-dark-bg/30 p-3 rounded-lg border border-white/5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-slate-400 font-mono text-[11px]">Legacy Frontend Identifier:</span>
+                        <a href="https://parsucis-alpha.vercel.app/" target="_blank" class="text-tech-cyan underline text-[11px]">parsucis-alpha.vercel.app</a>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-slate-400 font-mono text-[11px]">Backend API Core URL:</span>
+                        <a href="https://parsucis-backendbicol-indigenous-peoples.onrender.com" target="_blank" class="text-tech-indigo underline text-[11px] truncate max-w-[200px]">parsucis-backendbicol...onrender.com</a>
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <h4 class="text-slate-300 font-bold uppercase border-b border-white/5 pb-1">Core Functionality Map</h4>
+                    <p class="text-slate-400 leading-relaxed text-xs">Supports public cultural storytelling, Philippine-wide regional filtering (18 Regions), mapped landmarks, user permission configurations (Roles range from Anonymous visitors to Contributors and Super Admin), emergency/shared-location workflows, and robust offline behavior.</p>
+                </div>
+            </div>
+
+            <!-- SPEC TAB: ARCHITECTURE -->
+            <div id="spec-architecture" class="hidden space-y-4">
+                <p class="text-slate-500">// Relational Synchronizing System Model</p>
+                <p class="text-slate-300 leading-relaxed text-xs">Pamanang Bayan utilizes a hybrid architecture of Cloud Firestore & Relational PostgreSQL. Live flow reads are served directly from Firebase, while PostgreSQL replicates structured relations for metrics, tracking dashboards, and historical reporting.</p>
+                
+                <!-- Sycn Flow Visualizer -->
+                <div class="space-y-4 bg-dark-bg/60 p-4 border border-white/5 rounded-xl">
+                    <div class="flex items-center gap-3">
+                        <div class="p-1.5 bg-tech-indigo/10 text-tech-indigo rounded"><i data-lucide="user" class="w-4 h-4"></i></div>
+                        <div>
+                            <span class="block text-[10px] text-slate-400 uppercase">Input Node</span>
+                            <span class="text-white text-xs font-semibold">User Interaction Initiated</span>
+                        </div>
+                    </div>
+                    <div class="h-6 border-l border-dashed border-tech-indigo ml-3"></div>
+                    <div class="flex items-center gap-3">
+                        <div class="p-1.5 bg-tech-cyan/10 text-tech-cyan rounded"><i data-lucide="cloud" class="w-4 h-4"></i></div>
+                        <div>
+                            <span class="block text-[10px] text-slate-400 uppercase">Firestore State Sync</span>
+                            <span class="text-white text-xs font-semibold">Immediate Write to Firestore</span>
+                        </div>
+                    </div>
+                    <div class="h-6 border-l border-dashed border-tech-cyan ml-3"></div>
+                    <div class="flex items-center gap-3">
+                        <div class="p-1.5 bg-tech-violet/10 text-tech-violet rounded"><i data-lucide="cpu" class="w-4 h-4"></i></div>
+                        <div>
+                            <span class="block text-[10px] text-slate-400 uppercase">Job Queue</span>
+                            <span class="text-white text-xs font-semibold">Sync Queue (pg_sync_queue) Logged</span>
+                        </div>
+                    </div>
+                    <div class="h-6 border-l border-dashed border-tech-violet ml-3"></div>
+                    <div class="flex items-center gap-3">
+                        <div class="p-1.5 bg-tech-mint/10 text-tech-mint rounded"><i data-lucide="database" class="w-4 h-4"></i></div>
+                        <div>
+                            <span class="block text-[10px] text-slate-400 uppercase">Relational DB Sink</span>
+                            <span class="text-white text-xs font-semibold">PostgreSQL Upsert Sync Finalized</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SPEC TAB: FILES -->
+            <div id="spec-files" class="hidden space-y-4">
+                <p class="text-slate-500">// Main application routing directory & assets</p>
+                <div class="space-y-2 border border-white/5 rounded-xl overflow-hidden">
+                    <div class="grid grid-cols-3 p-3 bg-dark-bg border-b border-white/5 text-[10px] font-bold text-slate-400">
+                        <span>FILE_NAME</span>
+                        <span>PURPOSE</span>
+                    </div>
+                    <div class="grid grid-cols-3 p-3 text-xs border-b border-white/5 text-slate-300">
+                        <span class="font-bold text-white">index.html</span>
+                        <span class="col-span-2">Homepage with map, search, posting components</span>
+                    </div>
+                    <div class="grid grid-cols-3 p-3 text-xs border-b border-white/5 text-slate-300">
+                        <span class="font-bold text-white">posts.html</span>
+                        <span class="col-span-2">Archive feed with advanced region/category filters</span>
+                    </div>
+                    <div class="grid grid-cols-3 p-3 text-xs border-b border-white/5 text-slate-300">
+                        <span class="font-bold text-white">tracker.html</span>
+                        <span class="col-span-2">Location sharing, coordinates security, emergencies</span>
+                    </div>
+                    <div class="grid grid-cols-3 p-3 text-xs border-b border-white/5 text-slate-300">
+                        <span class="font-bold text-white">charts.html</span>
+                        <span class="col-span-2">Express API connected dashboards & reporting view</span>
+                    </div>
+                    <div class="grid grid-cols-3 p-3 text-xs text-slate-300">
+                        <span class="font-bold text-white">superadmin.html</span>
+                        <span class="col-span-2">Admin workspace, permissions audit log, requests reviews</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SPEC TAB: I18N -->
+            <div id="spec-i18n" class="hidden space-y-4">
+                <p class="text-slate-500">// Custom Internationalization configuration (i18n)</p>
+                <p class="text-slate-400 text-xs">Pamanang Bayan hosts an isolated i18n localization parser with an English backup lookup table. Support exists for 13 Philippine dialects:</p>
+                
+                <div class="grid grid-cols-2 gap-2 bg-dark-bg/60 p-4 border border-white/5 rounded-xl">
+                    <div class="flex items-center gap-2 text-slate-300"><span class="w-1.5 h-1.5 rounded-full bg-tech-cyan"></span> 1. English (Fallback)</div>
+                    <div class="flex items-center gap-2 text-slate-300"><span class="w-1.5 h-1.5 rounded-full bg-tech-cyan"></span> 2. Filipino (Tagalog)</div>
+                    <div class="flex items-center gap-2 text-slate-300"><span class="w-1.5 h-1.5 rounded-full bg-tech-cyan"></span> 3. Cebuano / Bisaya</div>
+                    <div class="flex items-center gap-2 text-slate-300"><span class="w-1.5 h-1.5 rounded-full bg-tech-cyan"></span> 4. Ilocano</div>
+                    <div class="flex items-center gap-2 text-slate-300"><span class="w-1.5 h-1.5 rounded-full bg-tech-cyan"></span> 5. Hiligaynon / Ilonggo</div>
+                    <div class="flex items-center gap-2 text-slate-300"><span class="w-1.5 h-1.5 rounded-full bg-tech-cyan"></span> 6. Waray</div>
+                    <div class="flex items-center gap-2 text-slate-300"><span class="w-1.5 h-1.5 rounded-full bg-tech-cyan"></span> 7. Kapampangan</div>
+                    <div class="flex items-center gap-2 text-slate-300"><span class="w-1.5 h-1.5 rounded-full bg-tech-cyan"></span> 8. Pangasinan</div>
+                    <div class="flex items-center gap-2 text-slate-300"><span class="w-1.5 h-1.5 rounded-full bg-tech-cyan"></span> 9. Bikol Sentral</div>
+                    <div class="flex items-center gap-2 text-slate-300"><span class="w-1.5 h-1.5 rounded-full bg-tech-cyan"></span> 10. Rinconada Bikol</div>
+                    <div class="flex items-center gap-2 text-slate-300"><span class="w-1.5 h-1.5 rounded-full bg-tech-cyan"></span> 11. Bikol Albay</div>
+                    <div class="flex items-center gap-2 text-slate-300"><span class="w-1.5 h-1.5 rounded-full bg-tech-cyan"></span> 12. Bikol Norte Katanduwanes</div>
+                    <div class="flex items-center gap-2 text-slate-300"><span class="w-1.5 h-1.5 rounded-full bg-tech-cyan"></span> 13. Bisakol</div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Lightbox Modal Overlay (Hidden by Default) -->
+    <div id="image-lightbox" onclick="closeLightbox(event)" class="hidden fixed inset-0 z-[100] bg-dark-bg/95 backdrop-blur-lg flex items-center justify-center p-4 sm:p-10 transition-opacity duration-300 opacity-0 cursor-zoom-out">
+        <!-- Close Button -->
+        <button onclick="closeLightbox(event, true)" class="absolute top-6 right-6 text-slate-400 hover:text-white p-2.5 bg-white/5 border border-white/10 rounded-full transition-all hover:scale-105 z-10" aria-label="Close fullscreen view">
+            <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+        <!-- Large Image Container -->
+        <div class="relative max-w-5xl max-h-[85vh] overflow-hidden rounded-2xl border border-white/10 shadow-2xl bg-dark-panel cursor-default" onclick="event.stopPropagation()">
+            <img id="lightbox-img" src="" alt="Fullscreen Project View" class="w-full h-full object-contain max-h-[85vh] block">
+            
+            <!-- Dynamic fallbacks duplication inside lightbox -->
+            <div id="lightbox-fallback" class="hidden p-12 sm:p-20 text-center flex flex-col items-center justify-center">
+                <!-- Content injected dynamically via JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 py-12 px-6 bg-dark-bg">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-tech-indigo font-mono font-extrabold text-xs">
+                    >_
+                </div>
+                <span class="text-xs text-slate-400 font-mono">© <span id="current-year"></span> Kirby Paladan. Operating under CS principles.</span>
+            </div>
+
+            <div class="flex items-center gap-6">
+                <a href="#" class="text-xs text-slate-400 hover:text-white font-mono transition-colors">GO_TO_TOP</a>
+                <span class="text-white/10">|</span>
+                <span class="text-xs text-slate-500 font-mono flex items-center gap-1">NODE_STATUS: SUCCESS <span class="w-1.5 h-1.5 rounded-full bg-tech-mint animate-ping inline-block"></span></span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive JS Functionalities -->
+    <script>
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Mobile Menu Drawer Control
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Hero Interactive Code Console Switchboarding
+        function switchTab(tabId) {
+            const tabs = ['tab-about', 'tab-skills', 'tab-terminal'];
+            tabs.forEach(t => {
+                const element = document.getElementById(t);
+                const btn = document.getElementById(`btn-${t}`);
+                if (t === tabId) {
+                    element.classList.remove('hidden');
+                    btn.classList.add('bg-white/5', 'text-white', 'border-white/10');
+                    btn.classList.remove('text-slate-400', 'border-transparent');
+                } else {
+                    element.classList.add('hidden');
+                    btn.classList.remove('bg-white/5', 'text-white', 'border-white/10');
+                    btn.classList.add('text-slate-400', 'border-transparent');
+                }
+            });
+        }
+
+        // Projects Dynamic Filtering Logic
+        function filterProjects(filterCategory) {
+            const projects = document.querySelectorAll('.project-item');
+            const buttons = ['all', 'web', 'mobile', 'ai'];
+            
+            buttons.forEach(b => {
+                const btn = document.getElementById(`filter-${b}`);
+                if (b === filterCategory) {
+                    btn.classList.add('bg-tech-indigo', 'text-white');
+                    btn.classList.remove('text-slate-400');
+                } else {
+                    btn.classList.remove('bg-tech-indigo', 'text-white');
+                    btn.classList.add('text-slate-400');
+                }
+            });
+
+            projects.forEach(p => {
+                if (filterCategory === 'all') {
+                    p.classList.remove('hidden');
+                } else {
+                    if (p.classList.contains(filterCategory)) {
+                        p.classList.remove('hidden');
+                    } else {
+                        p.classList.add('hidden');
+                    }
+                }
+            });
+        }
+
+        // Copy Email to Clipboard with Interactive UI Updates
+        function copyEmailToClipboard() {
+            const emailText = "kirbypaladan24@gmail.com";
+            
+            navigator.clipboard.writeText(emailText).then(() => {
+                const copyBtn = document.getElementById('copy-btn');
+                const copyText = document.getElementById('copy-text');
+                const copyIcon = document.getElementById('copy-icon');
+
+                // Visual Feedback update
+                copyText.innerText = "COPIED_TO_CLIPBOARD";
+                copyBtn.classList.remove('from-tech-indigo', 'to-tech-violet');
+                copyBtn.classList.add('bg-tech-mint');
+                
+                // Re-draw checkmark icon manually
+                copyIcon.setAttribute('data-lucide', 'check');
+                lucide.createIcons();
+
+                // Revert after 2 seconds
+                setTimeout(() => {
+                    copyText.innerText = "COPY_EMAIL_ADR";
+                    copyBtn.classList.add('from-tech-indigo', 'to-tech-violet');
+                    copyBtn.classList.remove('bg-tech-mint');
+                    copyIcon.setAttribute('data-lucide', 'copy');
+                    lucide.createIcons();
+                }, 2000);
+            }).catch(err => {
+                console.error('Could not copy text: ', err);
+            });
+        }
+
+        // LIGHTBOX WINDOW CONTROLLER
+        function openLightbox(imgSrc, fallbackId) {
+            const lightbox = document.getElementById('image-lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const lightboxFallback = document.getElementById('lightbox-fallback');
+            
+            // Query state of loaded asset
+            let hasImage = true;
+            if (imgSrc === 'pamanang-bayan.png' && document.getElementById('sandbox-img').dataset.hasImage === 'false') hasImage = false;
+            if (imgSrc === 'hotspot-app.png' && document.getElementById('hotspot-img').dataset.hasImage === 'false') hasImage = false;
+            if (imgSrc === 'ai-assistant.png' && document.getElementById('ai-img').dataset.hasImage === 'false') hasImage = false;
+            if (imgSrc === 'ai-ide.png' && document.getElementById('ide-img').dataset.hasImage === 'false') hasImage = false;
+
+            if (hasImage) {
+                lightboxFallback.classList.add('hidden');
+                lightboxImg.classList.remove('hidden');
+                lightboxImg.src = imgSrc;
+            } else {
+                lightboxImg.classList.add('hidden');
+                lightboxFallback.classList.remove('hidden');
+                
+                const sourceFallback = document.getElementById(fallbackId);
+                lightboxFallback.innerHTML = sourceFallback.innerHTML + `<p class="mt-4 text-xs font-mono text-tech-indigo uppercase tracking-widest font-bold">Local Asset Fallback View</p>`;
+            }
+
+            // Trigger animations
+            lightbox.classList.remove('hidden');
+            setTimeout(() => {
+                lightbox.classList.add('opacity-100');
+            }, 10);
+            document.body.style.overflow = 'hidden'; // Halt body scroll
+        }
+
+        function closeLightbox(event, forceClose = false) {
+            if (forceClose || event.target.id === 'image-lightbox' || event.target.closest('button')) {
+                const lightbox = document.getElementById('image-lightbox');
+                lightbox.classList.remove('opacity-100');
+                setTimeout(() => {
+                    lightbox.classList.add('hidden');
+                }, 300);
+                document.body.style.overflow = ''; // Re-enable scroll
+            }
+        }
+
+        // Close Lightbox via ESC keyboard key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeLightbox(null, true);
+            }
+        });
+
+        // SYSTEM SPECS DRAWER CONTROL
+        function openSpecDrawer() {
+            const drawer = document.getElementById('tech-spec-drawer');
+            drawer.classList.remove('translate-x-full');
+            document.body.style.overflow = 'hidden'; // halt background scroll
+        }
+
+        function closeSpecDrawer() {
+            const drawer = document.getElementById('tech-spec-drawer');
+            drawer.classList.add('translate-x-full');
+            document.body.style.overflow = ''; // restore background scroll
+        }
+
+        // Tech Spec Tab Switchboarding
+        function switchSpecTab(tabId) {
+            const tabs = ['spec-overview', 'spec-architecture', 'spec-files', 'spec-i18n'];
+            tabs.forEach(t => {
+                const element = document.getElementById(t);
+                const btn = document.getElementById(`btn-${t}`);
+                if (t === tabId) {
+                    element.classList.remove('hidden');
+                    btn.classList.add('bg-white/5', 'text-white', 'border-white/10');
+                    btn.classList.remove('text-slate-400', 'border-transparent');
+                } else {
+                    element.classList.add('hidden');
+                    btn.classList.remove('bg-white/5', 'text-white', 'border-white/10');
+                    btn.classList.add('text-slate-400', 'border-transparent');
+                }
+            });
+        }
+
+        // Active Scrollspy Navigation Highlights Logic
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const scrollPos = window.scrollY || document.documentElement.scrollTop || document.body.scrollTop;
+            
+            sections.forEach(sec => {
+                const secTop = sec.offsetTop - 120;
+                const secHeight = sec.offsetHeight;
+                const secId = sec.getAttribute('id');
+                
+                if (scrollPos >= secTop && scrollPos < secTop + secHeight) {
+                    document.querySelectorAll('.nav-spy-link').forEach(link => {
+                        link.classList.remove('text-tech-indigo', 'font-bold');
+                        link.classList.add('text-slate-400');
+                        if (link.getAttribute('href') === `#${secId}`) {
+                            link.classList.add('text-tech-indigo', 'font-bold');
+                            link.classList.remove('text-slate-400');
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
